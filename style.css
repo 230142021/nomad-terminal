@@ -80,3 +80,53 @@ body {
   .hint { display: none; }
   :root { --size: 13px; }
 }
+
+/* ---------- Тема: nomad (узор шырдака по краю) ---------- */
+[data-theme="nomad"] .window {
+  border: 0;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    repeating-linear-gradient(45deg, #b5462f 0 10px, #e8a33d 10px 20px, #2d5a4a 20px 30px) border-box;
+  border: 6px solid transparent;
+}
+[data-theme="nomad"] body { background: radial-gradient(circle at 50% 30%, #2a1d15, #120d0a 70%); }
+
+/* ---------- Тема: retro ---------- */
+[data-theme="retro"] {
+  --bg: #050a05; --panel: #031003; --fg: #33ff66; --muted: #1fa344; --accent: #7dff9b;
+  --dir: #b6ffc8; --file: #33ff66; --ok: #7dff9b; --err: #ffd166; --warn: #ffd166; --locked: #9be7ff;
+  --title: #b6ffc8; --art: #33ff66; --border: #0d3b16;
+  --font: 'VT323', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+[data-theme="retro"] .terminal { text-shadow: 0 0 6px rgba(51, 255, 102, .55); position: relative; }
+[data-theme="retro"] .window { position: relative; }
+[data-theme="retro"] .window::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+  border-radius: inherit;
+}
+[data-theme="retro"] .dots i { background: #1fa344 !important; }
+
+/* ---------- Тема: cyber ---------- */
+[data-theme="cyber"] {
+  --bg: #07020f; --panel: #0d0620; --fg: #e6e1ff; --muted: #8a7fb8; --accent: #ff2bd6;
+  --dir: #00f0ff; --file: #e6e1ff; --ok: #00ffa3; --err: #ff3860; --warn: #ffe600; --locked: #ff8a00;
+  --title: #00f0ff; --art: #ff2bd6; --border: #ff2bd6;
+}
+[data-theme="cyber"] .window { box-shadow: 0 0 0 1px #00f0ff, 0 0 40px -6px #ff2bd6, 0 0 90px -20px #00f0ff; }
+[data-theme="cyber"] body { background: linear-gradient(180deg, #07020f, #1a0533); }
+[data-theme="cyber"] .c-title { text-shadow: 2px 0 #ff2bd6, -2px 0 #00f0ff; animation: glitch 2.4s infinite steps(1); }
+@keyframes glitch { 0%, 92%, 100% { transform: none; } 94% { transform: translateX(2px); } 96% { transform: translateX(-2px); } }
+
+/* ---------- Тема: granny ---------- */
+[data-theme="granny"] {
+  --bg: #efe4cf; --panel: #fffaf0; --fg: #3b2f2a; --muted: #8a7563; --accent: #b0413e;
+  --dir: #2f6b4f; --file: #3b2f2a; --ok: #2f6b4f; --err: #b0413e; --warn: #a66b00; --locked: #7a4fa0;
+  --title: #b0413e; --art: #a0552d; --border: #d9c7a7;
+  --font: 'Courier New', Courier, monospace; --size: 19px;
+}
+[data-theme="granny"] .window { border: 10px solid #fff; outline: 2px dashed #d9a6a0; outline-offset: -18px; box-shadow: 0 20px 40px -20px rgba(90, 60, 30, .45); }
+[data-theme="granny"] .dots i { background: #e6a6a0 !important; }
+[data-theme="granny"] .title::before { content: '🌸 '; }
+
+@media (prefers-reduced-motion: reduce) { [data-theme="cyber"] .c-title { animation: none; } }
