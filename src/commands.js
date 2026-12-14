@@ -33,7 +33,10 @@
     var saved = null;
     try { saved = this.storage && JSON.parse(this.storage.getItem(FS_KEY) || 'null'); } catch (e) { saved = null; }
     this.fs = saved && saved.root && saved.root.type === 'dir' ? new VFS(saved.root, saved.cwd) : new VFS(World.create(), VFS.HOME);
+    var self = this;
+    Shell.plugins.forEach(function (plugin) { plugin(self); });   // например, квест подключает свои обработчики
   }
+  Shell.plugins = [];
 
   Shell.prototype.save = function () {
     try { if (this.storage) this.storage.setItem(FS_KEY, JSON.stringify(this.fs.toJSON())); } catch (e) { /* без хранилища работаем в памяти */ }

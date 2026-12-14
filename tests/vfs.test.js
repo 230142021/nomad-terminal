@@ -107,3 +107,11 @@ test('имена __proto__ и constructor не ломают объект', () =>
   assert.ok(fs.mkdir('x/constructor/y', true).ok);
   assert.equal(fs.read('toString').error, 'нет такого файла или каталога');
 });
+
+test('сквозь закрытую папку нельзя ни читать, ни писать, ни удалять её', () => {
+  const fs = make();
+  assert.match(fs.read('/vault/gold').error, /доступ закрыт/);
+  assert.match(fs.touch('/vault/new.txt').error, /доступ закрыт/);
+  assert.match(fs.rm('/vault', true).error, /доступ закрыт/);
+  assert.match(fs.ls('/vault').error, /доступ закрыт/);
+});

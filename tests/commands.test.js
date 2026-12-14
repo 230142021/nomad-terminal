@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Shell = require('../src/commands');
 require('../src/fun');
+require('../src/game');
 
 const History = require('../src/history');
 
@@ -102,7 +103,7 @@ test('cowsay рисует облачко с текстом', async () => {
 test('rm -rf / не трогает корень', async () => {
   const { run } = make();
   await run('rm -rf /');
-  assert.deepEqual(await run('ls /'), ['bin/  etc/  home/  tmp/']);
+  assert.deepEqual(await run('ls /'), ['bin/  etc/  home/  quest/  tmp/']);
 });
 
 test('скрытый файл и пасхалка', async () => {

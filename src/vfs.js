@@ -51,6 +51,7 @@
     var node = this.root;
     for (var i = 0; i < parts.length; i++) {
       if (node.type !== 'dir') return { error: ERR.notdir };
+      if (node.locked) return { error: 'доступ закрыт: ' + (node.lockMessage || 'нужен ключ'), locked: true };
       if (!Object.prototype.hasOwnProperty.call(node.children, parts[i])) return { error: ERR.noent };
       node = node.children[parts[i]];
     }
@@ -66,6 +67,7 @@
     var parent = this.lookup('/' + parts.join('/'));
     if (parent.error) return parent;
     if (parent.node.type !== 'dir') return { error: ERR.notdir };
+    if (parent.node.locked) return { error: 'доступ закрыт: ' + (parent.node.lockMessage || 'нужен ключ') };
     return { parent: parent.node, name: name, path: '/' + parts.concat(name).join('/') };
   };
 
@@ -146,6 +148,7 @@
     var r = this.lookup(p);
     if (r.error) return r;
     if (!r.parts.length) return { error: ERR.root };
+    if (r.node.locked) return { error: 'доступ закрыт: ' + (r.node.lockMessage || 'нужен ключ') };
     if (r.node.type === 'dir' && !recursive) return { error: ERR.isdir + ' (используй rm -r)' };
     var cwd = '/' + this.normalize('.').join('/') + '/';
     if (r.node.type === 'dir' && (cwd.indexOf(r.path + '/') === 0)) return { error: 'нельзя удалить папку, в которой ты находишься' };
