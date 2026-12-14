@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="nomad">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nomad Terminal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="window">
+    <header class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">arsen@nomad — Nomad Terminal</span>
+      <span class="hint">виртуальная ФС · ничего настоящего не выполняется</span>
+    </header>
+    <section id="terminal" class="terminal" aria-label="Терминал">
+      <div id="screen" class="screen" role="log" aria-live="polite"></div>
+      <form id="cmdline" class="cmdline" autocomplete="off">
+        <label for="input" id="prompt" class="prompt">arsen@nomad:~$</label>
+        <input id="input" class="input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Команда">
+      </form>
+    </section>
+  </main>
+
+  <script src="src/parser.js"></script>
+  <script src="src/vfs.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/history.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* Nomad Terminal — стили. Темы переключаются атрибутом data-theme на <html>. */
+:root {
+  --bg: #1b1410;
+  --panel: #241a14;
+  --fg: #f1e6d2;
+  --muted: #a8957c;
+  --accent: #e8a33d;
+  --dir: #6fc1d6;
+  --file: #f1e6d2;
+  --ok: #8fcf7a;
+  --err: #ff7a6b;
+  --warn: #f2c94c;
+  --locked: #c98bd6;
+  --title: #e8a33d;
+  --art: #e8a33d;
+  --border: #5a3d2b;
+  --font: 'JetBrains Mono', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --size: 15px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--size)/1.5 var(--font);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.window {
+  width: min(1000px, 100%);
+  height: min(680px, calc(100vh - 48px));
+  display: flex; flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7);
+}
+.titlebar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+  user-select: none;
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; display: block; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+.title { color: var(--fg); }
+.hint { margin-left: auto; }
+
+.terminal { flex: 1; overflow-y: auto; padding: 14px 16px 18px; cursor: text; }
+.screen .line { white-space: pre-wrap; word-break: break-word; min-height: 1.5em; }
+.cmdline { display: flex; gap: 8px; align-items: baseline; }
+.cmdline.busy { opacity: .35; }
+.prompt { color: var(--accent); white-space: nowrap; }
+.input {
+  flex: 1; min-width: 0;
+  background: transparent; border: 0; outline: 0;
+  color: var(--fg); font: inherit; caret-color: var(--accent);
+  padding: 0;
+}
+
+.c-dir { color: var(--dir); font-weight: 600; }
+.c-file { color: var(--file); }
+.c-locked { color: var(--locked); }
+.c-err { color: var(--err); }
+.c-ok { color: var(--ok); }
+.c-warn { color: var(--warn); }
+.c-muted { color: var(--muted); }
+.c-accent { color: var(--accent); }
+.c-title { color: var(--title); font-weight: 700; }
+.c-art { color: var(--art); }
+
+@media (max-width: 640px) {
+  body { padding: 0; }
+  .window { height: 100vh; border-radius: 0; border: 0; }
+  .hint { display: none; }
+  :root { --size: 13px; }
+}
