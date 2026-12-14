@@ -2,6 +2,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Shell = require('../src/commands');
+require('../src/fun');
+
 const History = require('../src/history');
 
 function make() {
@@ -88,4 +90,23 @@ test('reset возвращает исходную ФС', async () => {
   await run('rm readme.txt');
   await run('reset');
   assert.deepEqual(await run('cat readme.txt').then(l => l[0]), 'Салам! Это Nomad Terminal — терминал кочевника.');
+});
+
+test('cowsay рисует облачко с текстом', async () => {
+  const { run } = make();
+  const out = await run('cowsay "Салам, кочевник"');
+  assert.equal(out[1], '< Салам, кочевник >');
+  assert.ok(out.some(l => l.includes('(oo)')));
+});
+
+test('rm -rf / не трогает корень', async () => {
+  const { run } = make();
+  await run('rm -rf /');
+  assert.deepEqual(await run('ls /'), ['bin/  etc/  home/  tmp/']);
+});
+
+test('скрытый файл и пасхалка', async () => {
+  const { run } = make();
+  assert.ok((await run('ls -a ~')).join().includes('.yurt_secret'));
+  assert.ok((await run('cat ~/.yurt_secret')).join().includes('manas'));
 });
