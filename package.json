@@ -1,0 +1,9 @@
+{
+  "name": "nomad-terminal",
+  "version": "1.0.0",
+  "description": "Терминал в браузере с виртуальной файловой системой и характером кочевника",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}
