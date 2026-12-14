@@ -55,11 +55,15 @@ test("незакрытая одинарная кавычка → ошибка", 
 
 test('перенаправление > и >>', () => {
   assert.deepEqual(parse('echo hi > a.txt'), { cmd: 'echo', args: ['hi'], redirect: { op: '>', target: 'a.txt' } });
-  assert.deepEqual(parse('echo hi>>a.txt').redirect, { op: '>>', target: 'a.txt' });
+  assert.deepEqual(parse('echo hi >>a.txt').redirect, { op: '>>', target: 'a.txt' });
 });
 
 test('> внутри кавычек — обычный символ', () => {
   assert.deepEqual(parse('echo "a > b"'), { cmd: 'echo', args: ['a > b'], redirect: null });
+});
+
+test('> внутри слова — обычный символ (a>b)', () => {
+  assert.deepEqual(parse('echo a>b'), { cmd: 'echo', args: ['a>b'], redirect: null });
 });
 
 test('> без имени файла → ошибка', () => {
